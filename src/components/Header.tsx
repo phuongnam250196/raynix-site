@@ -13,6 +13,7 @@ import { ArrowUpRight } from "@phosphor-icons/react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import logoDark from "../../public/brand/logo-raynix-dark.png";
 
 interface HeaderProps {
   locale: Locale;
@@ -75,7 +76,7 @@ export function Header({ locale, dict }: HeaderProps) {
             className="flex items-center gap-2.5 shrink-0 pl-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C9CE6]"
           >
             <Image
-              src="/brand/logo-raynix-dark.png"
+              src={logoDark}
               alt="Raynix"
               width={132}
               height={36}

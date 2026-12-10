@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { LOCALES, LOCALE_META, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
+import logoDark from "../../public/brand/logo-raynix-dark.png";
 
 interface FooterProps {
   locale: Locale;
@@ -28,7 +29,7 @@ export function Footer({ locale, dict, contactInfo }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.9fr_1fr] gap-8">
           <div className="space-y-4">
             <Image
-              src="/brand/logo-raynix-dark.png"
+              src={logoDark}
               alt="Raynix"
               width={132}
               height={36}

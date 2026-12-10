@@ -47,6 +47,7 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
   const meta = LOCALE_META[locale];
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://raynix.vn";
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -54,8 +55,8 @@ export async function generateMetadata({
     description: dict.seo.description,
     keywords: dict.seo.keywords,
     icons: {
-      icon: "/brand/favicon_raynix.png",
-      apple: "/brand/favicon_raynix.png",
+      icon: `${basePath}/brand/favicon_raynix.png`,
+      apple: `${basePath}/brand/favicon_raynix.png`,
     },
     alternates: {
       canonical: `/${locale}`,
@@ -75,7 +76,7 @@ export async function generateMetadata({
       description: dict.seo.description,
       images: [
         {
-          url: "/brand/logo-raynix-dark.png",
+          url: `${basePath}/brand/logo-raynix-dark.png`,
           width: 1200,
           height: 400,
           alt: "Raynix — Smart Dental X-Ray Imaging Workstation",
@@ -86,7 +87,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: dict.seo.title,
       description: dict.seo.description,
-      images: ["/brand/logo-raynix-dark.png"],
+      images: [`${basePath}/brand/logo-raynix-dark.png`],
     },
   };
 }

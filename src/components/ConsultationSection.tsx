@@ -136,8 +136,23 @@ export function ConsultationSection({
     setFieldErrors({});
     setSubmitting(true);
 
+    const externalApiUrl =
+      process.env.NEXT_PUBLIC_CONSULTATION_API_URL?.trim() || "";
+    const isStaticDemo = process.env.NEXT_PUBLIC_STATIC_DEMO === "true";
+
+    if (isStaticDemo && !externalApiUrl) {
+      await new Promise((r) => setTimeout(r, 350));
+      const demoId = `RNX-DEMO-${Math.random()
+        .toString(36)
+        .slice(2, 6)
+        .toUpperCase()}`;
+      setSuccess({ leadId: demoId, mode: "preview" });
+      setSubmitting(false);
+      return;
+    }
+
     try {
-      const response = await fetch("/api/consultation", {
+      const response = await fetch(externalApiUrl || "/api/consultation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),

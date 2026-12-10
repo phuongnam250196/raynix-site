@@ -1,0 +1,9 @@
+# Raynix Frontend & Motion Standards
+
+1. **GPU-Only Properties**: Animate strictly via `transform` and `opacity` (plus `clipPath` where required for before/after radiograph wipes). Never animate `top`, `left`, `width`, or `height`.
+2. **No `transition: all`**: Always specify explicit transition properties (`transition-[transform,background-color,border-color,color,opacity]`) and custom cubic-bezier curves (`cubic-bezier(0.23, 1, 0.32, 1)` for UI entrances/exits, `cubic-bezier(0.32, 0.72, 0, 1)` for drawers/slides).
+3. **Physical Entrance & Press**: Never enter elements from `scale(0)`; use `scale(0.96)` + `opacity: 0` or subtle vertical translation + blur resolve. Primary buttons use tactile `:active` compression (`active:scale-[0.97]`) and Button-in-Button trailing icon translation on hover.
+4. **Zero-Re-Render Cursor Effects**: Spotlight and magnetic hover effects MUST use Framer Motion `useMotionValue` + `useTransform` / `useMotionTemplate` outside React state cycles, and skip tracking on touch/coarse pointers.
+5. **Machined Hardware Framing & Restraint**: Major hardware stages, bento cards, and form containers use crisp `rounded-xl` / `rounded-lg` nested bezels (`double-bezel-outer` / `double-bezel-inner`) with hairline borders and top-edge inner highlights (`inset 0 1px 0 rgba(255,255,255,0.06)`). Avoid decorative `blur-3xl` glow orbs, background grids, and pulsing dots outside real live hardware status.
+6. **14px Minimum Typography Floor**: Enforce `body { font-size: 15px }` and a `text-sm` (`14px`) minimum across UI labels, forms, buttons, and specs (only dense 16-column FDI tooth grids may use `text-xs`).
+7. **Reduced Motion Compliance**: Every CSS loop (`marquee-scroll`, `scanline-sweep`) must pause/hide under `@media (prefers-reduced-motion: reduce)`, and Framer Motion trees must sit inside `<MotionConfig reducedMotion="user">`.

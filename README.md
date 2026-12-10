@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Raynix — Dental X-Ray Imaging Workstation Website
 
-## Getting Started
+Website giới thiệu sản phẩm và tiếp nhận yêu cầu tư vấn cho **Raynix** (hỗ trợ đa ngôn ngữ **Tiếng Việt / English / 中文**, giao diện **Radiology Dark Mode** đồng bộ với ứng dụng desktop, tích hợp thông báo **Email SMTP + Telegram Bot**).
 
-First, run the development server:
+## 1. Chạy dự án ở máy local
 
 ```bash
+npm install
+cp .env.example .env.local   # hoặc Copy-Item .env.example .env.local trên PowerShell
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở trình duyệt tại:
+- `http://localhost:3000/vi` (Tiếng Việt)
+- `http://localhost:3000/en` (English)
+- `http://localhost:3000/zh` (中文)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> Khi chưa cấu hình `SMTP_*` và `TELEGRAM_*` trong `.env.local`, API `/api/consultation` vẫn chạy ở **Preview Mode** (validate đầy đủ, ghi log ra console server và trả mã tiếp nhận `RNX-...`) để bạn kiểm thử giao diện dễ dàng.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 2. Cấu hình thông báo Email (SMTP) & Telegram Bot
 
-To learn more about Next.js, take a look at the following resources:
+### A. Cấu hình SMTP (Gmail hoặc Email tên miền riêng)
+1. Nếu dùng Gmail: bật xác thực 2 bước (2FA) trên tài khoản Google → tạo **App Password (16 ký tự)**.
+2. Điền vào `.env.local`:
+   ```env
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=587
+   SMTP_SECURE=false
+   SMTP_USER=your-sender@gmail.com
+   SMTP_PASS=xxxx-xxxx-xxxx-xxxx
+   SMTP_FROM="Raynix Dental Imaging <your-sender@gmail.com>"
+   CONSULTATION_TO_EMAIL=sales-or-admin@yourclinic.vn
+   SMTP_SEND_CUSTOMER_AUTOREPLY=true
+   ```
+   - `CONSULTATION_TO_EMAIL`: địa chỉ email nhận thông báo khi có khách gửi form.
+   - `SMTP_SEND_CUSTOMER_AUTOREPLY=true`: tự động gửi email xác nhận lại cho khách hàng theo đúng ngôn ngữ (`VI` / `EN` / `ZH`) họ vừa chọn.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### B. Cấu hình Telegram Bot
+1. Nhắn cho `@BotFather` trên Telegram → `/newbot` → lấy `TELEGRAM_BOT_TOKEN`.
+2. Thêm bot vào nhóm nhận lead (hoặc nhắn `/start` trực tiếp với bot) rồi lấy `TELEGRAM_CHAT_ID` (ví dụ qua `https://api.telegram.org/bot<TOKEN>/getUpdates`).
+3. Điền vào `.env.local`:
+   ```env
+   TELEGRAM_BOT_TOKEN=123456789:ABCdef...
+   TELEGRAM_CHAT_ID=-1001234567890
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### C. Cập nhật thông tin liên hệ hiển thị trên web
+Sửa trong `.env.local`:
+```env
+NEXT_PUBLIC_SITE_URL=https://raynix.vn
+NEXT_PUBLIC_HOTLINE=+84 28 3890 4218
+NEXT_PUBLIC_ZALO_URL=https://zalo.me/0901234567
+NEXT_PUBLIC_CONTACT_EMAIL=contact@raynix.vn
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 3. Thay ảnh X-quang mẫu thực tế
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Trong mục **Phòng thí nghiệm xử lý ảnh 16-bit (`src/components/ImagingLabSection.tsx`)**, bạn có thể đặt ảnh phim X-quang đã xóa thông tin bệnh nhân vào `public/samples/` rồi cập nhật hằng số `SAMPLE_RADIOGRAPH_ASSETS`:
+
+```ts
+const SAMPLE_RADIOGRAPH_ASSETS = {
+  rawImage: "/samples/molar-raw.png",
+  enhancedImages: {
+    standard: "/samples/molar-standard.png",
+    endo: "/samples/molar-endo.png",
+    perio: "/samples/molar-perio.png",
+    caries: "/samples/molar-caries.png",
+  },
+};
+```
+
+---
+
+## 4. Kiểm tra & Deploy
+
+```bash
+npm run lint
+npm run build
+npm run start
+```
+
+- **Deploy Vercel:** đẩy repo lên GitHub → Import vào Vercel → thêm các biến môi trường trong `.env.example` vào Project Settings → Deploy.
+- **Deploy VPS (Node.js):** chạy `npm run build` và giữ process chạy bằng PM2/Systemd (`npm run start`), reverse-proxy qua Nginx/Caddy với HTTPS.

@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #08090B;
+  --bg-window: #111215;
+  --bg-panel: #16181C;
+  --bg-card: #1D2025;
+  --bg-elevated: #22262E;
+  --bg-input: #121419;
+  --bg-navy-glass: rgba(10, 17, 40, 0.88);
+  --bg-navy-solid: #0A1128;
+
+  --border-subtle: #252A36;
+  --border-default: #31394D;
+  --border-strong: #445170;
+
+  --text-primary: #E8EEF8;
+  --text-secondary: #9AA5B8;
+  --text-muted: #6A758A;
+
+  --accent-primary: #122252;
+  --accent-primary-hover: #1A306E;
+  --accent-primary-border: #4262B8;
+  --accent-blue: #7C9CE6;
+  --accent-blue-bright: #88A8F2;
+
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #F43F5E;
+
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-window);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-be-vietnam), var(--font-noto-sc), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg-window);
+  font-size: 16px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-window);
+  color: var(--text-primary);
+  font-family: var(--font-be-vietnam), var(--font-noto-sc), system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(66, 98, 184, 0.45);
+  color: #E8EEF8;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08090B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #31394D;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #445170;
+}
+
+.glass-panel {
+  background: #14161B;
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.navy-glass-surface {
+  background: rgba(10, 17, 40, 0.88);
+  border: 1px solid rgba(74, 108, 196, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Crisp Machined Double-Bezel Architecture */
+.double-bezel-outer {
+  padding: 6px;
+  border-radius: 1.75rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: 0 24px 64px rgba(8, 9, 11, 0.62);
+}
+
+.double-bezel-inner {
+  border-radius: calc(1.75rem - 6px);
+  background: linear-gradient(180deg, #16181C 0%, #111215 100%);
+  border: 1px solid #252A36;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+}
+
+/* Fixed subtle film-grain overlay (pointer-events-none, fixed only) */
+.ambient-grain {
+  background-image: radial-gradient(rgba(232, 238, 248, 0.08) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Seamless horizontal marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle clinical X-ray scanline sweep */
+@keyframes scanline-sweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.animate-scanline {
+  animation: scanline-sweep 6.5s var(--ease-out-expo) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-scanline {
+    animation: none;
+  }
 }
